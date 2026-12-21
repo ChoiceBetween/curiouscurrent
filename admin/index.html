@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dashboard | CuriousCurrent</title><link rel="stylesheet" href="/css/site.css">
+<style>
+[hidden]{display:none!important}body{background:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#14573f;color:#fff}
+.top b{display:flex;gap:10px;align-items:center;font:700 1.3rem Georgia,serif}.top img{width:36px}.top a{font:600 .9rem system-ui}
+.dash{width:min(1240px,100% - 32px);margin:24px auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+#login{max-width:420px;margin:6vh auto}
+#app{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+#form{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.col{display:grid;gap:16px}label{display:grid;gap:6px;font:600 .9rem system-ui}
+input,textarea{border-radius:8px;font:1rem system-ui}#title{font:700 1.6rem Georgia,serif}
+.bar2{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);border-radius:10px 10px 0 0;background:var(--bg)}
+button:not(.btn){font:600 .85rem system-ui;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}button:not(.btn):hover{border-color:var(--red);color:var(--red)}
+#ed{min-height:420px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:18px;outline:0}#ed:focus{border-color:#14573f}
+.row{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}.row span{width:100%;font:600 .95rem/1.4 system-ui}
+#new,#pub{width:100%}#pub{background:var(--red);color:#fff;padding:14px}#pub:disabled{opacity:.5}
+.check{display:flex;align-items:center;gap:10px}.check input{width:20px;height:20px;accent-color:#14573f}
+#msg{margin-bottom:16px}
+@media(max-width:1000px){#form{grid-template-columns:1fr}}@media(max-width:720px){#app{grid-template-columns:1fr}}
+</style></head><body><div class="top"><b><img src="/logo.svg" alt="">CuriousCurrent Dashboard</b><a href="/" target="_blank">View site ↗</a></div>
+<div class="dash"><p id="msg" class="note" hidden></p>
+<form id="login" class="box"><h2>Login</h2><label>GitHub username<input id="user" required></label><label>Repository name<input id="repo" required></label><label>Token<input id="token" type="password" required></label><button class="btn">Login</button></form>
+<div id="app" hidden><aside class="box"><button class="btn" type="button" id="new">+ New article</button><div id="list"></div></aside>
+<form id="form"><div class="col box"><label>Title<input id="title" required placeholder="Article title"></label>
+<div><div class="bar2"><button type="button" data-c="formatBlock" data-v="h2">Heading</button><button type="button" data-c="formatBlock" data-v="p">Text</button><button type="button" data-c="bold">Bold</button><button type="button" data-c="insertUnorderedList">List</button><button type="button" id="link">Link</button><button type="button" id="pic">Image</button></div><div id="ed" contenteditable="true"></div><input id="inl" type="file" accept="image/*" hidden></div>
+<h3>FAQs</h3><div id="faqs"></div><button type="button" id="addfaq">+ Add FAQ</button></div>
+<div class="col"><div class="col box"><button class="btn" id="pub">Publish</button><label class="check"><input id="related" type="checkbox" checked>Show related articles</label></div>
+<div class="col box"><label>Feature image<input id="feat" type="file" accept="image/*"></label><img id="prev" hidden alt=""></div>
+<div class="col box"><label>Note<textarea id="note" rows="4"></textarea></label></div></div></form></div></div>
+<script src="/js/app.js"></script><script src="admin.js"></script></body></html>
